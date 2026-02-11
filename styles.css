@@ -1,0 +1,337 @@
+/* =========================================
+   1. ESTILOS BASE Y LAYOUT
+   ========================================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que el footer se quede abajo si hay poco contenido */
+}
+
+.container {
+    max-width: 1000px; /* Optimizado para monitor de PC */
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    flex: 1; /* Empuja el footer hacia abajo */
+    width: 90%; /* Asegura margen en móviles */
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.05em;
+}
+
+/* =========================================
+   2. PÁGINA DE INICIO (index.html)
+   ========================================= */
+.bienvenida-container {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* Botones Generales y de Inicio */
+.boton-operacion, .btn-iniciar {
+    display: block;
+    padding: 15px 30px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background-color: #007bff;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 1.2em;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.boton-operacion:hover, .btn-iniciar:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn-iniciar {
+    width: 200px;
+    margin: 40px auto 0;
+}
+
+/* =========================================
+   3. SISTEMA DE NIVELES (niveles.html)
+   ========================================= */
+
+.seccion-operacion {
+    margin-bottom: 50px;
+}
+
+.titulo-seccion {
+    font-size: 1.6em;
+    color: #444;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.niveles-fila {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+}
+
+.nivel-caja {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 10px;
+    height: 130px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.numero-nivel {
+    font-size: 2.5em;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.nivel-caja.habilitado {
+    background-color: #f0f8ff;
+    border: 2px solid #007bff;
+    color: #007bff;
+    cursor: pointer;
+}
+
+.nivel-caja.habilitado:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 123, 255, 0.2);
+    background-color: #e6f2ff;
+}
+
+.nivel-caja.bloqueado {
+    background-color: #f8f9fa;
+    border: 2px dashed #ced4da;
+    color: #adb5bd;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.estrellas {
+    display: flex;
+    gap: 4px;
+    font-size: 1rem;
+}
+
+.fa-star { color: #e0e0e0; }
+.fa-star.llena { 
+    color: #ffc107;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+}
+.fa-lock { 
+    font-size: 1.4em; 
+    margin-top: 5px;
+    opacity: 0.6;
+}
+
+/* =========================================
+   4. PÁGINAS DE EJERCICIOS (suma.html, etc.)
+   ========================================= */
+
+.opciones-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.opcion {
+    display: block;
+    padding: 18px;
+    margin: 15px 0;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #fff;
+}
+
+.opcion:hover {
+    background-color: #f8f9fa;
+    border-color: #007bff;
+}
+
+.opcion label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0;
+    font-size: 1.15em;
+    width: 100%;
+}
+
+.opcion input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.opcion input[type="radio"]:checked + label {
+    font-weight: 600;
+    color: #0056b3;
+}
+
+.opcion.correcta {
+    border-color: #198754;
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+.opcion.correcta label { color: #0f5132; }
+
+.opcion.incorrecta {
+    border-color: #dc3545;
+    background-color: #f8d7da;
+    color: #842029;
+}
+.opcion.incorrecta label { color: #842029; }
+
+.feedback-mensaje {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: none;
+    text-align: center;
+}
+
+.feedback-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.btn-siguiente {
+    display: none;
+    width: 220px; 
+    margin: 30px auto 0;
+    padding: 15px;
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn-siguiente:hover { background-color: #0b5ed7; }
+
+/* =========================================
+   5. ALERTA FLOTANTE (Feedback Error)
+   ========================================= */
+.floating-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 25px;
+    background-color: hsl(48, 100%, 81%);
+    color: black;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px hsla(48, 70%, 54%, 0.4);
+    z-index: 2000;
+    font-size: 1.1em;
+    display: none;
+    text-align: center;
+    min-width: 320px;
+    max-width: 90%;
+    border: 2px solid hsl(48, 61%, 43%);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: black;
+    font-size: 1.8em;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+.close-btn:hover { opacity: 1; }
+
+#countdown-timer {
+    font-size: 0.9em;
+    opacity: 0.8;
+    margin-top: 15px;
+    border-top: 1px solid hsla(0, 0%, 100%, 0.3);
+    padding-top: 10px;
+}
+
+.floating-alert .mathjax-inline {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    background-color: hsla(0, 0%, 0%, 0.1);
+    padding: 5px;
+    border-radius: 4px;
+}
+
+/* =========================================
+   6. RESPONSIVIDAD
+   ========================================= */
+@media (max-width: 768px) {
+    .container { margin: 20px auto; width: 95%; padding: 20px; }
+    .niveles-fila { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .titulo-seccion { text-align: center; font-size: 1.4em; }
+    .opciones-grid { grid-template-columns: 1fr; }
+    .btn-iniciar, .btn-siguiente { width: 100%; box-sizing: border-box; }
+}
+
+@media (max-width: 480px) {
+    .numero-nivel { font-size: 2em; }
+    .nivel-caja { height: 110px; }
+}
+
+/* =========================================
+   7. FOOTER
+   ========================================= */
+footer {
+    background-color: #000000;
+    color: #ffffff;
+    font-size: x-small;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto; /* Asegura que se quede abajo */
+    width: 100%;
+    box-sizing: border-box;
+}

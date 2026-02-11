@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio de Suma - Paso 4</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicio</h1>
+        
+        <p>Continuando con la agrupación: $[x^2+x^2 ]+[-5x+4x]+[3−2]$</p>
+        
+        <p>Instrucciones: Elige una opción.</p>
+        
+        <p>Paso 4: Sumar coeficientes (enteros o decimales).</p>
+
+        <form id="ejercicio-form">
+            <div class="opcion" onclick="manejarRespuesta(this, 'a')">
+                <input type="radio" id="opcion_a" name="paso4" value="a" data-correct="true">
+                <label for="opcion_a">a) $2x^2−x+1$</label>
+            </div>
+            
+            <div class="opcion" onclick="manejarRespuesta(this, 'b')">
+                <input type="radio" id="opcion_b" name="paso4" value="b" data-correct="false">
+                <label for="opcion_b">b) $2x^2+x−1$</label>
+            </div>
+            
+            <div id="feedback-a" class="feedback-mensaje feedback-success">¡Ejercicio completado! Respuesta correcta ✅</div>
+        </form>
+        
+        <a href="suma.html" id="btn-siguiente" class="btn-siguiente">Volver a Instrucciones</a>
+    </div>
+    
+    <div id="floating-alert" class="floating-alert">
+        <button id="close-alert-btn" class="close-btn" aria-label="Cerrar">&times;</button>
+        <p>Considerar las leyes de signos para suma:</p>
+        
+        <p>📌 Signos iguales se conservan y se suman los coeficientes.</p>
+        <p>📌 Signos diferentes se restan y se conserva el signo del coeficiente con mayor valor absoluto.</p>
+        
+        <p id="countdown-timer">Cerrando en X segundos...</p>
+    </div>
+
+    <footer>
+        Elaborado por Lizbeth Noguez Moreno. 2026.
+    </footer>
+
+    <script>
+        const btnSiguiente = document.getElementById('btn-siguiente');
+        const feedbackA = document.getElementById('feedback-a');
+        const floatingAlert = document.getElementById('floating-alert');
+        const closeAlertBtn = document.getElementById('close-alert-btn');
+        const timerElement = document.getElementById('countdown-timer');
+
+        const ALERT_DURATION = 8;
+        let countdownTimeout;
+        let countdownInterval;
+
+        function cerrarAlerta() {
+            clearTimeout(countdownTimeout);
+            clearInterval(countdownInterval);
+            floatingAlert.style.display = 'none';
+        }
+
+        closeAlertBtn.addEventListener('click', cerrarAlerta);
+
+        function mostrarAlertaFlotante() {
+            cerrarAlerta(); 
+            floatingAlert.style.display = 'block';
+            MathJax.typesetPromise([floatingAlert]);
+            let timeLeft = ALERT_DURATION;
+            timerElement.textContent = `Cerrando en ${timeLeft} segundos...`;
+
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = `Cerrando en ${timeLeft} segundos...`;
+                if (timeLeft <= 0) {
+                    cerrarAlerta();
+                }
+            }, 1000);
+
+            countdownTimeout = setTimeout(() => {
+                cerrarAlerta();
+            }, ALERT_DURATION * 1000);
+        }
+
+        function manejarRespuesta(elementoDiv, opcion) {
+            const opciones = document.querySelectorAll('.opcion');
+            opciones.forEach(op => {
+                op.classList.remove('correcta', 'incorrecta');
+            });
+            feedbackA.style.display = 'none';
+            btnSiguiente.style.display = 'none';
+            cerrarAlerta();
+
+            const radio = elementoDiv.querySelector('input[type="radio"]');
+            radio.checked = true; 
+
+            const esCorrecta = radio.getAttribute('data-correct') === 'true';
+
+            if (esCorrecta) {
+                elementoDiv.classList.add('correcta');
+                feedbackA.style.display = 'block'; 
+                btnSiguiente.style.display = 'block'; 
+            } else {
+                elementoDiv.classList.add('incorrecta');
+                mostrarAlertaFlotante();
+            }
+        }
+    </script>
+</body>
+</html>

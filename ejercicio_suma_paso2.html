@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio de Suma - Paso 2</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicio</h1>
+        
+        <p>Sumar $(x^2 - 5x + 3)$ y $(x^2 - 2 + 4x)$</p>
+        
+        <p>Instrucciones: Elige una opción.</p>
+        
+        <p>Paso 2: Se eliminan paréntesis.</p>
+
+        <form id="ejercicio-form">
+            <div class="opcion" onclick="manejarRespuesta(this, 'a')">
+                <input type="radio" id="opcion_a" name="paso2" value="a" data-correct="true">
+                <label for="opcion_a">a) $x^2−5x+3+x^2+4x−2$</label>
+            </div>
+            
+            <div class="opcion" onclick="manejarRespuesta(this, 'b')">
+                <input type="radio" id="opcion_b" name="paso2" value="b" data-correct="false">
+                <label for="opcion_b">b) $x^2−5x+3−x^2−4x+2$</label>
+            </div>
+            
+            <div id="feedback-a" class="feedback-mensaje feedback-success">Respuesta correcta ✅</div>
+        </form>
+        
+        <a href="ejercicio_suma_paso3.html" id="btn-siguiente" class="btn-siguiente">Siguiente paso</a>
+    </div>
+    
+    <div id="floating-alert" class="floating-alert">
+        <button id="close-alert-btn" class="close-btn" aria-label="Cerrar">&times;</button>
+        <p>Al ser una suma, los signos del segundo término no cambian.</p>
+        <p id="countdown-timer">Cerrando en X segundos...</p>
+    </div>
+
+    <footer>
+        Elaborado por Lizbeth Noguez Moreno. 2026.
+    </footer>
+
+    <script>
+        const btnSiguiente = document.getElementById('btn-siguiente');
+        const feedbackA = document.getElementById('feedback-a');
+        const floatingAlert = document.getElementById('floating-alert');
+        const closeAlertBtn = document.getElementById('close-alert-btn');
+        const timerElement = document.getElementById('countdown-timer');
+
+        const ALERT_DURATION = 4;
+        let countdownTimeout;
+        let countdownInterval;
+
+        function cerrarAlerta() {
+            clearTimeout(countdownTimeout);
+            clearInterval(countdownInterval);
+            floatingAlert.style.display = 'none';
+        }
+
+        closeAlertBtn.addEventListener('click', cerrarAlerta);
+
+        function mostrarAlertaFlotante() {
+            cerrarAlerta(); 
+            floatingAlert.style.display = 'block';
+            MathJax.typesetPromise([floatingAlert]);
+            let timeLeft = ALERT_DURATION;
+            timerElement.textContent = `Cerrando en ${timeLeft} segundos...`;
+
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = `Cerrando en ${timeLeft} segundos...`;
+                if (timeLeft <= 0) {
+                    cerrarAlerta();
+                }
+            }, 1000);
+
+            countdownTimeout = setTimeout(() => {
+                cerrarAlerta();
+            }, ALERT_DURATION * 1000);
+        }
+
+        function manejarRespuesta(elementoDiv, opcion) {
+            const opciones = document.querySelectorAll('.opcion');
+            opciones.forEach(op => {
+                op.classList.remove('correcta', 'incorrecta');
+            });
+            feedbackA.style.display = 'none';
+            btnSiguiente.style.display = 'none';
+            cerrarAlerta();
+
+            const radio = elementoDiv.querySelector('input[type="radio"]');
+            radio.checked = true; 
+
+            const esCorrecta = radio.getAttribute('data-correct') === 'true';
+
+            if (esCorrecta) {
+                elementoDiv.classList.add('correcta');
+                feedbackA.style.display = 'block'; 
+                btnSiguiente.style.display = 'block'; 
+            } else {
+                elementoDiv.classList.add('incorrecta');
+                mostrarAlertaFlotante();
+            }
+        }
+    </script>
+</body>
+</html>
